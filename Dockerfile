@@ -20,6 +20,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY src/ src/
+COPY models/ models/
 
 # Create and switch to a non-root user for security
 RUN useradd -m -s /bin/bash appuser && \
