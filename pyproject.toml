@@ -1,0 +1,85 @@
+[project]
+name = "adobe-1b"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11.0, <3.12"
+dependencies = [
+  "torch==2.1.2+cpu",
+  "torchvision==0.16.2+cpu",
+  "torchaudio==2.1.2+cpu",
+  "numpy>=1.24.0,<1.26.0",
+  "transformers==4.35.2",
+  "sentence-transformers==2.2.2",
+  "accelerate==0.24.1",
+  "bitsandbytes==0.41.3",
+  "scikit-learn==1.3.2",
+  "pandas==2.1.4",
+  "joblib==1.3.2",
+  "pdfplumber==0.10.0",
+  "PyPDF2==3.0.1",
+  "psutil==5.9.6",
+  "setuptools>=68.0.0",
+  "wheel>=0.42.0",
+  "tqdm>=4.66.5",
+]
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.36.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cpu"
+
+[tool.poe.tasks]
+setup = [
+    { shell = "echo '🚀 Setting up Adobe-1B project...'" },
+    "install",
+    { shell = "echo '✅ Setup complete!'" }
+]
+
+install = [
+    { shell = "uv venv" }, 
+    { shell = "uv sync --group dev" }, 
+]
+
+start = { shell = "uv run src/main.py" }
+
+# Utility tasks
+clean = [
+    { shell = "echo '🧹 Cleaning up Python cache files...'" },
+    { shell = "find . -type f -name '*.pyc' -delete" },
+    { shell = "find . -type d -name '__pycache__' -delete" },
+    { shell = "find . -type d -name '*.egg-info' -exec rm -rf {} +" }
+]
+
+clean-io = [
+    { shell = "echo '🧹 Cleaning up test I/O directories (/sample_dataset/pdfs/*, /sample_dataset/outputs/*)...'" },
+    { shell = "rm -rf data/input/*" },
+    { shell = "rm -rf data/output/*" }
+]
+
+clean-venv = { shell = "rm -rf .venv" }
+
+clean-all = [
+    "clean",
+    "clean-io",
+    "clean-venv"
+]
+
+# Docker specific tasksc
+build-docker = { shell = "docker build --platform linux/amd64 -t pdf-inference ." }
+timed-build-docker = { shell = "time docker build --platform linux/amd64 -t pdf-inference ." }
+
+prod-runner = { shell = """
+	docker run --rm \
+	  --platform linux/amd64 \
+	  -v $(pwd)/data/input:/app/data/input:ro \
+	  -v $(pwd)/data/output:/app/data/output \
+	  --network none \
+	  --memory=16g \
+	  --cpus=8 \
+	  pdf-inference
+    """ }
