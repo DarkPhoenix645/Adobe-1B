@@ -40,6 +40,8 @@ Team Details:
 2. [Arihant Yadav](https://www.linkedin.com/in/arihant-yadav-07a7a5289/)
 3. [Nilanjan Mitra](https://www.linkedin.com/in/nilanjanbmitra/)
 
+For a detailed explanation of approach used, see APPROACH.md
+
 ### Core Capabilities
 
 - **Multi-Document Processing**: Simultaneously processes PDF, TXT, DOC, and DOCX files
