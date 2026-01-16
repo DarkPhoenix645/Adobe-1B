@@ -11,7 +11,7 @@ torchaudio==2.1.2+cpu
 numpy>=1.24.0,<1.26.0
 
 # Transformers ecosystem (Python 3.11 tested versions)
-transformers==4.35.2
+transformers==4.53.0
 sentence-transformers==2.2.2
 accelerate==0.24.1
 bitsandbytes==0.41.3
